@@ -1018,7 +1018,9 @@ async function loadMyTeams(){
    return g;
   }catch(e){console.warn('Team schedule',t.name,e);return teamPlaceholder(t,'Schedule unavailable')}
  }));
- myTeams=results;
+ // Hide off-season Ohio State football until an actual game is within 45 days.
+ // Like MLB, keep other teams visible and restore Buckeyes automatically near kickoff.
+ myTeams=results.filter(g=>g.league!=='Ohio State Football'||(g.id&&Number.isFinite(g.date)&&g.date>0&&g.date<=now+45*86400000));
  // My Teams uses display labels rather than ESPN league codes; normalize temporarily
  // so the same working record lookup used by the regular scoreboard can run.
  const missing=myTeams.filter(g=>g.id);
